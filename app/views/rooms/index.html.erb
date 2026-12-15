@@ -1,0 +1,24 @@
+<% content_for :title, "Rooms · Harbour Spaces" %>
+<div class="page-head">
+  <div>
+    <h1>Meeting rooms</h1>
+    <p class="lede">Rooms on level 2 and level 3, as they stand this morning.</p>
+  </div>
+  <a class="btn btn-primary" href="#">Add a room</a>
+</div>
+<div class="card-grid">
+  <% @rooms.each do |room| %>
+    <article class="card" id="room-<%= room.slug %>">
+      <span class="pill <%= room.free? ? "free" : "busy" %>"><%= room.free? ? "Free now" : "In use until #{room.free_at}" %></span>
+      <h2><%= room.name %></h2>
+      <div class="meta">
+        <span><%= render "shared/icon", name: "users" %> <%= room.seats %> seats</span>
+        <span><%= render "shared/icon", name: "screen" %> <%= room.screen %></span>
+      </div>
+      <div class="actions">
+        <%= link_to "Details", room_path(room), class: "btn" %>
+        <%= link_to "Reserve", "#", class: "btn btn-primary", "aria-disabled": (room.free? ? nil : "true") %>
+      </div>
+    </article>
+  <% end %>
+</div>

@@ -1,0 +1,22 @@
+<% content_for :title, "Team · Harbour Spaces" %>
+<div class="page-head">
+  <div>
+    <h1>Team</h1>
+    <p class="lede">Who is in this week.</p>
+  </div>
+</div>
+<section class="panel">
+  <table class="data">
+    <thead><tr><th>Name</th><th>Team</th><th>In on</th><th>Desk</th></tr></thead>
+    <tbody>
+      <% @people.each do |person| %>
+        <tr id="person-<%= person[:slug] %>">
+          <td><span class="avatar"><%= person[:initials] %></span> <%= person[:name] %></td>
+          <td><%= person[:team] %></td>
+          <td><%= person[:days] %></td>
+          <td><span class="pill <%= person[:desk] ? "free" : "busy" %>"><%= person[:desk] || "No desk" %></span></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= content_for(:title) || "Harbour Spaces" %></title>
+  <%= stylesheet_link_tag "application" %>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><%= render "shared/icon", name: "anchor" %> Harbour Spaces</a>
+    <nav class="site-nav" aria-label="Main">
+      <%= link_to "Rooms", rooms_path, "aria-current": (current_page?(rooms_path) ? "page" : nil) %>
+      <%= link_to "Team", people_path, "aria-current": (current_page?(people_path) ? "page" : nil) %>
+    </nav>
+    <div class="user-chip"><span class="name">Jo Mercer</span><span class="avatar">JM</span></div>
+  </header>
+  <main class="page">
+    <% if flash[:notice] %><p class="flash"><%= flash[:notice] %></p><% end %>
+    <%= yield %>
+  </main>
+</body>
+</html>

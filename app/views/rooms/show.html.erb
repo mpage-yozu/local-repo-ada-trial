@@ -1,0 +1,28 @@
+<% content_for :title, "#{@room.name} · Harbour Spaces" %>
+<p class="breadcrumb"><%= link_to "Rooms", rooms_path %> / <%= @room.name %></p>
+<div class="page-head">
+  <div>
+    <h1><%= @room.name %></h1>
+    <p class="lede"><%= @room.seats %> seats, <%= @room.screen %>, level <%= @room.level %></p>
+  </div>
+  <a class="btn btn-primary" href="#">Reserve this room</a>
+</div>
+<section class="panel">
+  <h2>Today</h2>
+  <table class="data">
+    <thead><tr><th>Time</th><th>Booked by</th><th>For</th></tr></thead>
+    <tbody>
+      <% @room.today.each do |slot| %>
+        <tr><td><%= slot[:time] %></td><td><%= slot[:by] %></td><td><%= slot[:for] %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
+<section class="panel">
+  <h2>Reserve a time</h2>
+  <form>
+    <div class="field"><label for="reserve-day">Day</label><input id="reserve-day" type="date" value="2026-12-16"></div>
+    <div class="field"><label for="reserve-start">Start</label><select id="reserve-start"><option>09:00</option><option>10:00</option><option>11:00</option></select></div>
+    <button class="btn btn-primary" type="button">Confirm reservation</button>
+  </form>
+</section>
